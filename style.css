@@ -1,0 +1,49 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* slate-50 */
+}
+.section-title {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700; /* font-bold */
+    color: #1e293b; /* text-slate-800 */
+    margin-bottom: 1rem; /* mb-4 */
+    text-align: center; /* text-center */
+}
+.section-subtitle {
+    font-size: 1.125rem; /* text-lg */
+    color: #475569; /* text-slate-600 */
+    margin-bottom: 2rem; /* mb-8 */
+    text-align: center; /* text-center */
+    max-width: 48rem; /* max-w-3xl */
+    margin-left: auto; /* mx-auto */
+    margin-right: auto; /* mx-auto */
+}
+.card {
+    background-color: #fff; /* bg-white */
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 10px 15px -3px rgba(15,23,42,0.1), 0 4px 6px -4px rgba(15,23,42,0.1); /* shadow-lg */
+    overflow: hidden; /* overflow-hidden */
+    padding: 1.5rem; /* p-6 */
+    transition: box-shadow 0.3s, transform 0.3s; /* transition-all duration-300 */
+}
+.card:hover {
+    box-shadow: 0 20px 25px -5px rgba(15,23,42,0.15), 0 8px 10px -6px rgba(15,23,42,0.15); /* hover:shadow-xl */
+    transform: translateY(-0.25rem); /* hover:-translate-y-1 */
+}
+@media (min-width: 768px) {
+    .card {
+        padding: 2rem; /* md:p-8 */
+    }
+}
+.pill {
+    display: inline-block; /* inline-block */
+    background-color: #dbeafe; /* bg-blue-100 */
+    color: #1e40af; /* text-blue-800 */
+    font-size: 0.75rem; /* text-xs */
+    font-weight: 600; /* font-semibold */
+    margin-right: 0.5rem; /* mr-2 */
+    padding: 0 0.625rem; /* px-2.5 */
+    padding-top: 0.125rem; /* py-0.5 */
+    padding-bottom: 0.125rem; /* py-0.5 */
+    border-radius: 9999px; /* rounded-full */
+}

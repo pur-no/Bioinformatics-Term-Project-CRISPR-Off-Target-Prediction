@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluating CNN and Transformer Architectures for Predicting CRISPR-Cas9 Off-Target Effects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-700">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-lg font-bold text-slate-800">CRISPR Off-Target Prediction</h1>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#challenge" class="text-slate-600 hover:text-blue-600">The Challenge</a>
+                <a href="#approach" class="text-slate-600 hover:text-blue-600">Our Approach</a>
+                <a href="#models" class="text-slate-600 hover:text-blue-600">Models</a>
+                <a href="#demo" class="text-slate-600 hover:text-blue-600">Demo</a>
+                <a href="#results" class="text-slate-600 hover:text-blue-600">Results</a>
+                <a href="#conclusion" class="text-slate-600 hover:text-blue-600">Conclusion</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center py-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Predicting CRISPR-Cas9 Off-Target Effects</h2>
+            <p class="text-xl text-slate-600 max-w-4xl mx-auto mb-8">Evaluating CNN and Transformer Architectures for Safer Gene Editing</p>
+            <div class="text-center">
+                <p class="font-semibold text-slate-800">A Term Paper By:</p>
+                <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-4 text-slate-600">
+                    <span>Imraj Rabbani (24141268)</span>
+                    <span>Ramisa Adivah (24141270)</span>
+                    <span>Abrar Ahsan Purno (24141162)</span>
+                    <span>Md. Tahmid Uddin (22301203)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abstract Card -->
+        <section class="mb-20">
+            <div class="card max-w-5xl mx-auto">
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Abstract</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    The CRISPR-Cas9 gene editing system is a powerful tool for genetic modification, but its clinical application is limited by off-target effects, where unintended genomic sites are altered. Accurate prediction of these off-target effects is crucial for the safety of CRISPR-based therapies. This project implements and evaluates three deep learning models for this task. We developed a simple CNN (CNN_V1), an improved CNN with data balancing (CNN_V2), and evaluated a Transformer model (HyenaDNA). Our key finding is that the improved CNN_V2, which used SMOTE and undersampling to handle the imbalanced dataset, performed best with an F1 score of 0.67, a result competitive with state-of-the-art models.
+                </p>
+            </div>
+        </section>
+
+        <!-- The Challenge -->
+        <section id="challenge" class="py-20">
+            <h2 class="section-title">The Challenge: CRISPR's Double-Edged Sword</h2>
+            <p class="section-subtitle">CRISPR-Cas9 is revolutionary, but precision is everything. An unintended cut at the wrong location—an "off-target effect"—can have serious consequences, making accurate prediction essential for safe therapeutic use.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mt-12">
+                <div class="card text-center">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-20 h-20 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.553L16.25 22.5l-.648-1.947a4.5 4.5 0 01-2.688-2.688l-1.947-.648 1.947-.648a4.5 4.5 0 012.688-2.688l.648-1.947.648 1.947a4.5 4.5 0 012.688 2.688l1.947.648-1.947.648a4.5 4.5 0 01-2.688 2.688z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">On-Target Effect (The Goal)</h3>
+                    <p>The CRISPR system correctly identifies and modifies the intended DNA sequence, leading to the desired therapeutic outcome.</p>
+                </div>
+                <div class="card text-center">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-20 h-20 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Off-Target Effect (The Danger)</h3>
+                    <p>The system mistakenly cuts a similar, but incorrect, DNA sequence elsewhere in the genome, potentially causing harmful mutations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Approach -->
+        <section id="approach" class="py-20 bg-slate-100 rounded-2xl">
+            <h2 class="section-title">Our Deep Learning Pipeline</h2>
+            <p class="section-subtitle">We followed a standard deep learning workflow to tackle this classification problem, from data preparation to model evaluation and comparison.</p>
+            <div class="max-w-6xl mx-auto mt-8 px-4">
+                <div class="card">
+                     <img src=images\workflow.jpeg alt="Project Workflow Diagram" class="rounded-lg w-full">
+                     <p class="text-center text-sm text-slate-500 mt-2">Figure 1: The overall workflow of our project.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Models -->
+        <section id="models" class="py-20">
+            <h2 class="section-title">Meet the Models</h2>
+            <p class="section-subtitle">We implemented and evaluated three distinct deep learning architectures to understand the trade-offs between simplicity, optimization, and complexity.</p>
+            <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto mt-12">
+                <div class="card">
+                    <img src="images\cnn_v1_arch.jpeg" alt="CNN_V1 Architecture" class="rounded-lg mb-4 border">
+                    <h3 class="text-xl font-bold text-slate-800">CNN_V1: The Baseline</h3>
+                    <p class="mt-2">Our first model was a simple 2D Convolutional Neural Network. It served as a proof-of-concept to confirm that CNNs could extract meaningful features from the one-hot encoded DNA sequence pairs.</p>
+                </div>
+                <div class="card border-2 border-blue-500">
+                    <span class="pill bg-blue-500 text-white absolute -top-3 -right-3">Best Performing</span>
+                    <img src="images\cnn_v2_arch.jpeg" alt="CNN_V2 Architecture" class="rounded-lg mb-4 border">
+                    <h3 class="text-xl font-bold text-slate-800">CNN_V2: The Optimized Model</h3>
+                    <p class="mt-2">Building on our baseline, we added a second convolutional layer, batch normalization, and crucially, implemented data balancing techniques (SMOTE + Undersampling) to handle the severe class imbalance in the dataset.</p>
+                </div>
+                <div class="card">
+                    <img src="images\hyena_arch.png" alt="HyenaDNA Architecture" class="rounded-lg mb-4 border">
+                    <h3 class="text-xl font-bold text-slate-800">HyenaDNA: The Transformer</h3>
+                    <p class="mt-2">For comparison, we fine-tuned a pre-trained, state-of-the-art Transformer-based model designed for long DNA sequences. This helped us benchmark our custom CNNs against a more complex architecture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo -->
+        <section id="demo" class="py-20 bg-slate-900 text-white rounded-2xl">
+            <h2 class="section-title !text-white">Interactive Demo</h2>
+            <p class="section-subtitle !text-slate-300">Test a simplified version of our prediction model. Enter an on-target and off-target DNA sequence to get a simulated risk prediction. (Note: This is a simplified frontend simulation for demonstration purposes).</p>
+            <div class="card !bg-slate-800 max-w-4xl mx-auto mt-12">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="on-target-seq" class="block mb-2 text-sm font-medium text-slate-300">On-Target Sequence</label>
+                        <input type="text" id="on-target-seq" class="w-full bg-slate-700 border border-slate-600 rounded-lg p-2.5 text-slate-100 font-mono tracking-wider focus:ring-blue-500 focus:border-blue-500" value="GGCCTCCCCAAAGCCTGGCC">
+                    </div>
+                    <div>
+                        <label for="off-target-seq" class="block mb-2 text-sm font-medium text-slate-300">Potential Off-Target Sequence</label>
+                        <input type="text" id="off-target-seq" class="w-full bg-slate-700 border border-slate-600 rounded-lg p-2.5 text-slate-100 font-mono tracking-wider focus:ring-blue-500 focus:border-blue-500" value="GGCCTCCCCAATGCCTGGCC">
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <button id="predict-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors">
+                        Predict Risk
+                    </button>
+                </div>
+                <div id="result-display" class="mt-8 p-6 bg-slate-700/50 rounded-lg text-center hidden">
+                    <h4 class="text-lg font-semibold mb-2" id="result-title"></h4>
+                    <p class="text-slate-300" id="result-description"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="py-20">
+            <h2 class="section-title">Results & Analysis</h2>
+            <p class="section-subtitle">Our primary metric was the F1 Score, which balances precision and recall and is ideal for imbalanced datasets. The results show our optimized CNN_V2 is highly competitive.</p>
+            <div class="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto mt-12">
+                <div class="card">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">F1 Score Comparison</h3>
+                    <canvas id="f1ScoreChart"></canvas>
+                    <p class="text-xs text-slate-500 mt-2 text-center">Table 4 from our paper, visualized.</p>
+                </div>
+                <div class="card">
+                     <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">Ablation Study: The Impact of Data Balancing</h3>
+                     <p class="text-center text-slate-600 mb-4">This study on CNN_V2 shows how crucial data balancing was. The combination of SMOTE and Undersampling yielded the highest F1 Score.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-500">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Technique</th>
+                                    <th scope="col" class="px-6 py-3">F1 Score</th>
+                                    <th scope="col" class="px-6 py-3">MCC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Original (Imbalanced)</td>
+                                    <td class="px-6 py-4">0.5760</td>
+                                    <td class="px-6 py-4">0.5692</td>
+                                </tr>
+                                <tr class="bg-slate-50 border-b">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Weighted BCE Loss</td>
+                                    <td class="px-6 py-4">0.6279</td>
+                                    <td class="px-6 py-4">0.6262</td>
+                                </tr>
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Focal Loss + Sampler</td>
+                                    <td class="px-6 py-4">0.6548</td>
+                                    <td class="px-6 py-4">0.6534</td>
+                                </tr>
+                                <tr class="bg-blue-50 border-b border-blue-200">
+                                    <td class="px-6 py-4 font-bold text-blue-800">SMOTE + Undersampling</td>
+                                    <td class="px-6 py-4 font-bold text-blue-800">0.6667</td>
+                                    <td class="px-6 py-4 font-bold text-blue-800">0.6659</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                     <p class="text-xs text-slate-500 mt-2 text-center">Abridged version of Table 7 from our paper.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion" class="py-20">
+            <h2 class="section-title">Conclusion & Future Work</h2>
+            <div class="card max-w-5xl mx-auto">
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Key Takeaways</h3>
+                <ul class="list-disc list-inside space-y-2 text-slate-600 leading-relaxed">
+                    <li>We successfully demonstrated that a well-designed CNN (CNN_V2), combined with effective data balancing, can achieve performance competitive with state-of-the-art models.</li>
+                    <li>Our best model, <span class="font-semibold text-slate-800">CNN_V2</span>, achieved an F1 score of <span class="font-semibold text-slate-800">0.67</span>, highlighting the massive impact of addressing class imbalance.</li>
+                    <li>General-purpose models like HyenaDNA may underperform on specialized biological tasks without careful, domain-specific fine-tuning.</li>
+                </ul>
+                <h3 class="text-xl font-bold text-slate-800 mb-3 mt-6">Future Work</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Future work could focus on implementing a full hybrid CNN-Transformer architecture similar to CRISMER to potentially close the performance gap. Additionally, incorporating other biological features like DNA methylation or chromatin accessibility could further improve predictive accuracy. The ultimate goal remains to validate computational predictions with experimental assays to ensure real-world effectiveness.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-6">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>Term Paper Project | September 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- INTERACTIVE DEMO SCRIPT ---
+        const onTargetInput = document.getElementById('on-target-seq');
+        const offTargetInput = document.getElementById('off-target-seq');
+        const predictBtn = document.getElementById('predict-btn');
+        const resultDisplay = document.getElementById('result-display');
+        const resultTitle = document.getElementById('result-title');
+        const resultDescription = document.getElementById('result-description');
+
+        predictBtn.addEventListener('click', () => {
+            const onSeq = onTargetInput.value.trim().toUpperCase();
+            const offSeq = offTargetInput.value.trim().toUpperCase();
+
+            if (onSeq.length === 0 || offSeq.length === 0) {
+                alert('Please enter both sequences.');
+                return;
+            }
+            
+            // Basic validation for DNA sequences
+            const dnaRegex = /^[ATGC]+$/;
+            if (!dnaRegex.test(onSeq) || !dnaRegex.test(offSeq)) {
+                 alert('Invalid characters detected. Please use only A, T, G, C.');
+                 return;
+            }
+            
+            if (onSeq.length !== offSeq.length) {
+                alert('For this demo, sequences must have the same length.');
+                return;
+            }
+
+            // --- Simulation Logic ---
+            let mismatches = 0;
+            for (let i = 0; i < onSeq.length; i++) {
+                if (onSeq[i] !== offSeq[i]) {
+                    mismatches++;
+                }
+            }
+
+            let title, description, titleColor;
+
+            if (mismatches === 0) {
+                title = "Perfect Match";
+                description = "The sequences are identical. This is considered an on-target match, not an off-target event.";
+                titleColor = 'text-green-400';
+            } else if (mismatches <= 3) {
+                title = "High Risk: Predicted Active Off-Target";
+                description = `With only ${mismatches} mismatch(es), there is a high probability that this site would be incorrectly cleaved by the Cas9 enzyme.`;
+                titleColor = 'text-red-400';
+            } else {
+                title = "Low Risk: Predicted Inactive Off-Target";
+                description = `With ${mismatches} mismatches, the sequence difference is significant. The model predicts it's unlikely for an off-target event to occur here.`;
+                titleColor = 'text-yellow-400';
+            }
+
+            resultTitle.textContent = title;
+            resultTitle.className = `text-lg font-semibold mb-2 ${titleColor}`;
+            resultDescription.textContent = description;
+            resultDisplay.classList.remove('hidden');
+        });
+
+
+        // --- CHART.JS SCRIPT ---
+        const ctx = document.getElementById('f1ScoreChart').getContext('2d');
+        const f1ScoreChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['HyenaDNA', 'CNN_V1', 'CNN_V2', 'CRISOT', 'CRISPR-DipOff', 'CRISPR-BERT', 'CRISMER'],
+                datasets: [{
+                    label: 'F1 Score',
+                    data: [0.43, 0.65, 0.67, 0.65, 0.69, 0.70, 0.71],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(25, 118, 210, 0.5)', // Highlight for CNN_V2
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(153, 102, 255, 0.2)',
+                        'rgba(255, 159, 64, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(25, 118, 210, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1,
+                     barThickness: 30,
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'F1 Score'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(3);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
